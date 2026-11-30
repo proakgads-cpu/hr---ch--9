@@ -7,23 +7,23 @@
   <meta name="description" content="Harish Trading Academy — stock market education and financial awareness for Kannada learners.">
   <title>Harish Trading Academy | Stock Market Education</title>
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '3616372368531546');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '3616372368531546');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 
   <style>
     :root {
@@ -186,6 +186,18 @@ src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
 
     .cta:active { transform: scale(.985); filter: brightness(.96); }
 
+    .countdown {
+      margin: 8px 0 0;
+      color: #9eaa9f;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .countdown strong {
+      color: #c5d1bb;
+      font-variant-numeric: tabular-nums;
+    }
+
     .note {
       margin: 10px 0 0;
       color: #aab7ac;
@@ -287,6 +299,7 @@ src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
       .topics { gap: 6px; margin-bottom: 11px; }
       .topic { padding: 7px 9px; }
       .note { margin-top: 7px; }
+      .countdown { margin-top: 6px; }
       .legal-links { margin-top: 8px; }
     }
 
@@ -327,6 +340,11 @@ src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
       JOIN FREE TELEGRAM CHANNEL <span aria-hidden="true">↗</span>
     </a>
 
+    <p class="countdown" aria-live="polite">
+      Telegramಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹೋಗುತ್ತದೆ · Redirecting in
+      <strong><span id="countdown">5</span>s</strong>
+    </p>
+
     <p class="note">
       ಉಚಿತವಾಗಿ ಸೇರಿ · Educational content only · No guaranteed returns
     </p>
@@ -356,6 +374,20 @@ src="https://www.facebook.com/tr?id=3616372368531546&ev=PageView&noscript=1"
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const telegramUrl = 'https://t.me/+IFAc8rZ7P3E1ZTJl';
+    let secondsLeft = 5;
+    const countdownEl = document.getElementById('countdown');
+
+    const redirectTimer = window.setInterval(() => {
+      secondsLeft -= 1;
+      countdownEl.textContent = secondsLeft;
+
+      if (secondsLeft <= 0) {
+        window.clearInterval(redirectTimer);
+        window.location.href = telegramUrl;
+      }
+    }, 1000);
 
     const legalContent = {
       disclaimer: {
